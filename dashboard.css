@@ -1,0 +1,371 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+body {
+    background: #F4F8FD;
+    overflow: hidden;
+}
+
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+    background: #0D315E;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 18px;
+    min-height: 85px;
+}
+
+.logo-icon {
+    font-size: 38px;
+}
+
+.logo-text h2 {
+    font-size: 20px;
+}
+
+.logo-text p {
+    font-size: 10px;
+    margin-top: 4px;
+    color: #C7D9F0;
+}
+
+.sidebar-navigation {
+    padding: 10px;
+}
+
+.sidebar-link {
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 12px;
+    margin-bottom: 5px;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #E5EEFA;
+    background: transparent;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #1768C5;
+    color: white;
+}
+
+.sidebar-link span:first-child {
+    font-size: 19px;
+    width: 22px;
+    text-align: center;
+}
+
+.admission-toggle {
+    position: relative;
+}
+
+.arrow-icon {
+    margin-left: auto;
+}
+
+.submenu {
+    display: none;
+    padding: 0 0 8px 30px;
+}
+
+.submenu.open {
+    display: block;
+}
+
+.submenu-link {
+    display: block;
+    padding: 9px 12px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    color: #D5E5F7;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.submenu-link::before {
+    content: "•";
+    margin-right: 12px;
+}
+
+.submenu-link:hover,
+.submenu-link.active {
+    background: #16477E;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px;
+    text-align: center;
+}
+
+.sidebar-illustration {
+    font-size: 85px;
+    padding: 25px 0;
+}
+
+.sidebar-slogan {
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #D8E8FA;
+}
+
+.sidebar-version {
+    font-size: 11px;
+    color: #C7D9F0;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.main-dashboard {
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    min-height: 70px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 20px;
+    border-bottom: 1px solid #E8EEF5;
+}
+
+.search-box {
+    flex: 1;
+    max-width: 460px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 15px;
+    background: #EDF4FC;
+    border-radius: 25px;
+    color: #16477E;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+}
+
+.school-info,
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid #E8EEF5;
+    border-radius: 8px;
+    background: white;
+}
+
+.school-info > span {
+    font-size: 24px;
+}
+
+.school-info strong,
+.admin-profile strong {
+    display: block;
+    font-size: 12px;
+    color: #12365F;
+}
+
+.school-info small,
+.admin-profile small {
+    display: block;
+    font-size: 10px;
+    color: #6D7F94;
+    margin-top: 4px;
+}
+
+.admin-avatar {
+    width: 38px;
+    height: 38px;
+    background: #1768C5;
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.notification-button,
+.fullscreen-button,
+.menu-button {
+    background: white;
+    border: none;
+    color: #16477E;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.menu-button {
+    display: none;
+}
+
+.content-area {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 20px;
+}
+
+.welcome-section {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    color: #12365F;
+}
+
+.welcome-section h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    font-size: 13px;
+    color: #718096;
+}
+
+.content-frame {
+    width: 100%;
+    height: 100%;
+    min-height: 650px;
+    border: none;
+    background: #F4F8FD;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 230px;
+        min-width: 230px;
+    }
+
+    .topbar {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .school-info {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        overflow: hidden;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        width: 250px;
+        height: 100%;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .main-dashboard {
+        width: 100%;
+    }
+
+    .topbar {
+        min-height: 60px;
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .search-box {
+        min-width: 0;
+        height: 38px;
+    }
+
+    .admin-profile {
+        padding: 5px;
+    }
+
+    .admin-profile > div:last-child,
+    .fullscreen-button,
+    .notification-button {
+        display: none;
+    }
+
+    .content-area {
+        padding: 10px;
+    }
+
+    .welcome-section {
+        padding: 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 20px;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .sidebar-logo {
+        padding: 10px;
+        min-height: 65px;
+    }
+
+    .sidebar-illustration {
+        display: none;
+    }
+
+    .sidebar-version {
+        margin-top: 15px;
+    }
+
+    .topbar {
+        min-height: 55px;
+    }
+}
